@@ -3,94 +3,65 @@
 @section('title', 'Checkout Tiket')
 
 @section('content')
-{{-- Container Utama dengan Latar Belakang Pink --}}
-<div class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-100 to-rose-50 py-16 px-6">
-    <div class="max-w-2xl mx-auto">
+<section class="site-container py-10">
+    <a href="{{ route('festivals.show', $festival->festival_id) }}" class="mb-5 inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.14em] text-rose-600 hover:text-rose-900">← Kembali ke detail</a>
 
-        {{-- Tombol Kembali --}}
-        <a href="{{ route('festivals.show', $festival->festival_id) }}" class="inline-flex items-center gap-2 text-rose-600 font-bold mb-6 hover:gap-3 transition-all">
-            <span>←</span> Kembali ke Detail
-        </a>
+    <div class="mx-auto max-w-3xl overflow-hidden rounded-[2rem] border border-rose-200/50 bg-white/90 shadow-[0_32px_80px_-40px_rgba(190,24,93,0.6)] backdrop-blur-sm">
+        <header class="bg-gradient-to-r from-rose-900 via-red-700 to-orange-600 px-7 py-9 text-white sm:px-10">
+            <p class="text-[10px] font-black uppercase tracking-[0.2em] text-rose-100/80">Ticket checkout</p>
+            <h2 class="mt-3 text-3xl font-black tracking-tight">Konfirmasi Tiket</h2>
+            <p class="mt-2 text-sm text-rose-100/85">Selesaikan pembayaran untuk mengamankan slot festival Anda.</p>
+        </header>
 
-        <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-rose-200/50 overflow-hidden border border-white">
-            {{-- Header Checkout --}}
-            <div class="bg-rose-950 p-8 text-center">
-                <h2 class="text-3xl font-black text-white">Konfirmasi <span class="text-red-500">Tiket</span></h2>
-                <p class="text-rose-200/70 text-sm mt-2">Selesaikan pembayaran untuk mengamankan slot Anda</p>
+        <div class="p-7 sm:p-10">
+            <div class="mb-7 rounded-2xl border border-rose-200/60 bg-rose-50/40 p-5">
+                <h3 class="text-xl font-black tracking-tight text-rose-950">{{ $festival->title }}</h3>
+                <div class="mt-3 space-y-1 text-sm text-rose-900/70">
+                    <p>📍 {{ $festival->location }}</p>
+                    <p>📅 {{ $festival->start_date->format('d M Y') }} - {{ $festival->end_date->format('d M Y') }}</p>
+                </div>
             </div>
 
-            <div class="p-8 md:p-10">
-                {{-- Info Festival (Ringkasan) --}}
-                <div class="mb-8 p-6 bg-rose-50/50 rounded-3xl border border-rose-100">
-                    <h3 class="text-xl font-black text-rose-950 mb-3">{{ $festival->title }}</h3>
-                    <div class="space-y-2 text-sm font-medium text-rose-900/70">
-                        <p class="flex items-center gap-2"><span>📍</span> {{ $festival->location }}</p>
-                        <p class="flex items-center gap-2"><span>📅</span> {{ $festival->start_date->format('d M Y') }} - {{ $festival->end_date->format('d M Y') }}</p>
+            <form method="POST" action="{{ route('festivals.checkout', $festival->festival_id) }}" class="space-y-6">
+                @csrf
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-xl border border-rose-200/60 bg-white p-4">
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-rose-400">Jenis tiket</p>
+                        <p class="mt-2 font-bold text-rose-950">{{ $ticket->ticket_name }}</p>
+                    </div>
+                    <div class="rounded-xl border border-rose-200/60 bg-white p-4">
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-rose-400">Harga satuan</p>
+                        <p class="mt-2 font-bold text-rose-950">Rp {{ number_format($ticket->price, 0, ',', '.') }}</p>
                     </div>
                 </div>
 
-                <form method="POST" action="{{ route('festivals.checkout', $festival->festival_id) }}">
-                    @csrf
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        {{-- Jenis Tiket --}}
-                        <div>
-                            <label class="block text-xs font-black text-rose-950 uppercase tracking-widest mb-2 px-1">Jenis Tiket</label>
-                            <div class="w-full px-5 py-4 bg-rose-50/30 border border-rose-100 rounded-2xl text-rose-900 font-bold">
-                                {{ $ticket->ticket_name }}
-                            </div>
-                        </div>
-
-                        {{-- Harga Satuan --}}
-                        <div>
-                            <label class="block text-xs font-black text-rose-950 uppercase tracking-widest mb-2 px-1">Harga Satuan</label>
-                            <div class="w-full px-5 py-4 bg-rose-50/30 border border-rose-100 rounded-2xl text-rose-900 font-bold">
-                                Rp {{ number_format($ticket->price, 0, ',', '.') }}
-                            </div>
-                        </div>
+                <div>
+                    <label for="quantity" class="text-[10px] font-black uppercase tracking-[0.2em] text-rose-500">Jumlah tiket</label>
+                    <div class="relative mt-2">
+                        <input type="number" name="quantity" id="quantity" min="1" max="{{ $ticket->quota }}" value="1" class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 font-bold text-rose-950 outline-none transition focus:border-rose-500 focus:ring-4 focus:ring-rose-200/60 @error('quantity') border-red-500 @enderror" required>
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-rose-200 bg-rose-50 px-2 py-1 text-[10px] font-black uppercase tracking-[0.1em] text-rose-400">Sisa {{ $ticket->quota }}</span>
                     </div>
+                    @error('quantity')
+                        <p class="mt-2 text-xs font-bold text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
 
-                    {{-- Input Jumlah --}}
-                    <div class="mb-8">
-                        <label for="quantity" class="block text-xs font-black text-rose-950 uppercase tracking-widest mb-2 px-1">Jumlah Tiket</label>
-                        <div class="relative">
-                            <input type="number" name="quantity" id="quantity" min="1" max="{{ $ticket->quota }}" value="1"
-                                   class="w-full px-5 py-4 border-2 border-rose-100 rounded-2xl focus:ring-4 focus:ring-rose-200 focus:border-red-500 transition-all font-bold text-rose-950 @error('quantity') border-red-500 @enderror"
-                                   required>
-                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-rose-400 bg-rose-50 px-3 py-1 rounded-full border border-rose-100">
-                                Sisa: {{ $ticket->quota }}
-                            </span>
-                        </div>
-                        @error('quantity')
-                            <p class="text-red-500 text-xs font-bold mt-2 ml-1">⚠️ {{ $message }}</p>
-                        @enderror
+                <div class="rounded-2xl bg-rose-950 px-5 py-5 text-white">
+                    <div class="flex items-center justify-between gap-4">
+                        <span class="text-xs font-black uppercase tracking-[0.2em] text-rose-200">Total pembayaran</span>
+                        <span class="text-3xl font-black tracking-tight" id="total-price">Rp {{ number_format($ticket->price, 0, ',', '.') }}</span>
                     </div>
+                </div>
 
-                    {{-- Total Harga Banner --}}
-                    <div class="mb-10 p-8 bg-gradient-to-r from-red-600 to-rose-500 rounded-[2rem] text-white shadow-lg shadow-red-200">
-                        <div class="flex justify-between items-center">
-                            <span class="text-sm font-bold uppercase tracking-widest opacity-80">Total Pembayaran</span>
-                            <span class="text-3xl font-black" id="total-price">
-                                Rp {{ number_format($ticket->price, 0, ',', '.') }}
-                            </span>
-                        </div>
-                    </div>
-
-                    {{-- Tombol Aksi --}}
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <button type="submit" class="flex-1 bg-rose-950 text-white font-black py-5 rounded-2xl hover:bg-black transition-all shadow-xl hover:-translate-y-1">
-                            Bayar Sekarang 💳
-                        </button>
-                        <a href="{{ route('festivals.show', $festival->festival_id) }}"
-                           class="flex-1 text-center bg-white text-rose-600 border-2 border-rose-100 font-bold py-5 rounded-2xl hover:bg-rose-50 transition-all shadow-sm">
-                            Batal
-                        </a>
-                    </div>
-                </form>
-            </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                    <button type="submit" class="rounded-xl bg-rose-600 px-4 py-3 text-xs font-black uppercase tracking-[0.18em] text-white transition hover:bg-rose-700">Bayar sekarang</button>
+                    <a href="{{ route('festivals.show', $festival->festival_id) }}" class="inline-flex items-center justify-center rounded-xl border border-rose-200 bg-white px-4 py-3 text-xs font-black uppercase tracking-[0.18em] text-rose-700 transition hover:bg-rose-50">Batal</a>
+                </div>
+            </form>
         </div>
     </div>
-</div>
+</section>
 
 @push('scripts')
 <script>

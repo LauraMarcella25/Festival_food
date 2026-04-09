@@ -4,25 +4,25 @@
 
 @section('content')
 {{-- Background Container Pink Lembut --}}
-<div class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-100 to-rose-50 py-12 px-6">
+<div class="min-h-screen bg-gradient-to-br from-rose-50 via-pink-100 to-rose-50 px-6 py-12">
     <div class="max-w-4xl mx-auto">
 
         {{-- Header Section --}}
-        <div class="mb-10 text-center md:text-left">
-            <h1 class="text-4xl md:text-5xl font-black text-rose-950 mb-3 tracking-tight">
+        <div class="mb-8 text-center md:text-left">
+            <h1 class="mb-3 text-4xl font-black tracking-tight text-rose-950 md:text-5xl">
                 Riwayat <span class="text-red-600">Tiket</span>
             </h1>
-            <p class="text-rose-900/60 font-medium italic">Temukan semua tiket festival yang telah Anda amankan</p>
+            <p class="font-medium italic text-rose-900/60">Temukan semua tiket festival yang telah Anda amankan</p>
             <div class="w-20 h-1.5 bg-red-500 mt-4 rounded-full mx-auto md:mx-0"></div>
         </div>
 
         @if($orders->isEmpty())
             {{-- Empty State --}}
-            <div class="bg-white/60 backdrop-blur-md rounded-[2.5rem] shadow-xl p-16 text-center border border-white">
+            <div class="rounded-[2rem] border border-white bg-white/60 p-16 text-center shadow-xl backdrop-blur-md">
                 <div class="text-7xl mb-6">🎟️</div>
                 <h3 class="text-2xl font-bold text-rose-950 mb-2">Belum Ada Tiket</h3>
                 <p class="text-rose-900/60 mb-8">Wah, koleksi tiketmu masih kosong! Yuk, cari festival seru.</p>
-                <a href="{{ route('home') }}" class="inline-block bg-red-600 text-white px-10 py-4 rounded-2xl font-black hover:bg-red-700 transition-all shadow-lg shadow-red-200">
+                <a href="{{ route('home') }}" class="inline-block rounded-2xl bg-red-600 px-10 py-4 font-black text-white shadow-lg shadow-red-200 transition-all hover:bg-red-700">
                     Eksplor Festival 🎪
                 </a>
             </div>
@@ -30,12 +30,12 @@
             <div class="space-y-8">
                 @foreach($orders as $order)
                     {{-- Order Ticket Card --}}
-                    <div class="bg-white rounded-[2.5rem] shadow-sm border border-rose-100 overflow-hidden hover:shadow-2xl transition-all duration-500 group">
+                    <div class="overflow-hidden rounded-[2rem] border border-rose-100 bg-white shadow-sm transition-all duration-500 group hover:shadow-2xl">
                         <div class="p-8 md:p-10">
                             {{-- Header Card: Festival Info --}}
                             <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-8">
                                 <div class="flex-1">
-                                    <span class="inline-block bg-rose-50 text-rose-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-3">
+                                    <span class="mb-3 inline-block rounded-full bg-rose-50 px-3 py-1 text-[10px] font-black uppercase tracking-[0.14em] text-rose-600">
                                         No. Pesanan: #{{ $order->order_id }}
                                     </span>
                                     <h3 class="text-3xl font-black text-rose-950 mb-3 group-hover:text-red-600 transition-colors">
@@ -55,20 +55,20 @@
                                             <p class="text-3xl font-black text-emerald-600 italic">GRATIS</p>
                                         @endif
                                     </div>
-                                    <span class="inline-block bg-emerald-50 text-emerald-600 px-4 py-1.5 rounded-xl text-xs font-black border border-emerald-100 uppercase tracking-widest">
+                                    <span class="inline-block rounded-xl border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-black uppercase tracking-[0.14em] text-emerald-600">
                                         ● {{ $order->status }}
                                     </span>
                                 </div>
                             </div>
 
                             {{-- Detail Tiket Section --}}
-                            <div class="bg-rose-50/50 rounded-3xl p-6 mb-8 border border-rose-100/30">
-                                <h4 class="text-xs font-black text-rose-950 uppercase tracking-[0.2em] mb-4 flex items-center gap-2">
+                            <div class="mb-8 rounded-[1.75rem] border border-rose-100/30 bg-rose-50/50 p-6">
+                                <h4 class="mb-4 flex items-center gap-2 text-xs font-black uppercase tracking-[0.18em] text-rose-950">
                                     <span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> Detail Jenis Tiket
                                 </h4>
                                 <div class="space-y-4">
                                     @forelse($order->orderDetails as $detail)
-                                        <div class="flex justify-between items-center bg-white/50 p-3 rounded-2xl">
+                                        <div class="flex items-center justify-between rounded-2xl bg-white/50 p-3">
                                             <span class="font-bold text-rose-950">{{ $detail->ticket ? $detail->ticket->ticket_name : 'Tiket Standar' }} <span class="text-rose-400 ml-2">x{{ $detail->quantity }}</span></span>
                                             <span class="font-black text-sm">
                                                 @if($detail->ticket && $detail->ticket->price > 0)
@@ -79,7 +79,7 @@
                                             </span>
                                         </div>
                                     @empty
-                                        <div class="flex justify-between items-center bg-white/50 p-3 rounded-2xl">
+                                        <div class="flex items-center justify-between rounded-2xl bg-white/50 p-3">
                                             <span class="font-bold text-rose-950">Tiket Masuk <span class="text-rose-400 ml-2">x1</span></span>
                                             <span class="text-emerald-600 font-black text-sm">FREE</span>
                                         </div>
@@ -88,13 +88,13 @@
                             </div>
 
                             {{-- Footer Card: Buttons --}}
-                            <div class="flex flex-col sm:flex-row gap-4">
-                                <a href="{{ route('invoices.ticket', $order->order_id) }}"
-                                   class="flex-1 text-center bg-rose-950 text-black font-black py-4 rounded-2xl hover:bg-white transition-all shadow-lg hover:-translate-y-1">
+                            <div class="flex flex-col gap-4 sm:flex-row">
+                                          <a href="{{ route('invoices.ticket', $order->order_id) }}"
+                                              class="flex-1 rounded-2xl bg-rose-950 py-4 text-center font-black text-white shadow-lg transition-all hover:-translate-y-1 hover:bg-rose-800">
                                     Lihat Invoice 📄
                                 </a>
                                 <a href="{{ route('invoices.ticket.download', $order->order_id) }}"
-                                   class="flex-1 text-center bg-white text-rose-600 border-2 border-rose-100 font-black py-4 rounded-2xl hover:bg-rose-50 transition-all shadow-sm">
+                                   class="flex-1 rounded-2xl border-2 border-rose-100 bg-white py-4 text-center font-black text-rose-600 shadow-sm transition-all hover:bg-rose-50">
                                     Download PDF 📥
                                 </a>
                             </div>

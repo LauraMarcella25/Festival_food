@@ -1,95 +1,115 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('title', 'Register')
 
+@section('auth_kicker', 'Gabung sekarang')
+@section('auth_title', 'Buat akun baru')
+@section('auth_description', 'Simpan data tiket, pre-order makanan, dan riwayat pesanan dalam satu akun yang lebih rapi.')
+@section('auth_aside_title', 'Daftar sekali, pakai terus untuk semua kebutuhan festival Anda.')
+@section('auth_aside_description', 'Registrasi yang lebih sederhana membantu Anda masuk lebih cepat dan melanjutkan ke checkout tanpa langkah yang terasa berat.')
+
 @section('content')
-<div class="min-h-[80vh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-md mx-auto w-full">
-        {{-- Header Section --}}
-        <div class="text-center mb-8">
-            <div class="inline-flex items-center justify-center w-16 h-16 bg-red-600 rounded-[1.5rem] shadow-xl shadow-red-200 -rotate-6 mb-4">
-                <span class="text-3xl">✨</span>
-            </div>
-            <h2 class="text-4xl font-black text-rose-950 tracking-tighter">Gabung <span class="text-red-600">Carnival!</span></h2>
-            <p class="text-rose-900/40 text-[10px] font-black uppercase tracking-[0.2em] mt-2">Buat akun untuk mulai berburu kuliner</p>
+<form method="POST" action="{{ route('register') }}" class="auth-form">
+    @csrf
+
+    <div class="auth-field">
+        <label for="name" class="auth-label">Nama lengkap</label>
+        <div class="auth-input-wrap">
+            <span class="auth-icon">☺</span>
+            <input
+                type="text"
+                name="name"
+                id="name"
+                value="{{ old('name') }}"
+                class="auth-input auth-input--icon @error('name') auth-input--error @enderror"
+                placeholder="Nama lengkap Anda"
+                required
+                autofocus
+            >
         </div>
-
-        {{-- Register Card --}}
-        <div class="bg-black rounded-[3rem] shadow-2xl shadow-rose-200/50 p-10 border border-black relative overflow-hidden">
-            {{-- Decorative Accent --}}
-            <div class="absolute bottom-0 left-0 w-24 h-24 bg-rose-50 rounded-full -ml-12 -mb-12"></div>
-
-            <form method="POST" action="{{ route('register') }}" class="relative space-y-5">
-                @csrf
-
-                {{-- Name Field --}}
-                <div>
-                    <label for="name" class="block text-[10px] font-black text-rose-950 uppercase tracking-widest mb-2 ml-1">Nama Lengkap</label>
-                    <div class="relative">
-                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-lg"></span>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}"
-                               class="w-full pl-14 pr-6 py-4 bg-rose-50/50 border border-rose-100 rounded-2xl focus:ring-4 focus:ring-red-500/10 focus:border-red-500 outline-none transition-all font-semibold text-rose-950 @error('name') border-red-500 @enderror"
-                               placeholder="Nama lengkap Anda" required autofocus>
-                    </div>
-                    @error('name')
-                        <p class="text-red-500 text-[10px] font-bold mt-2 ml-1 uppercase">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                {{-- Email Field --}}
-                <div>
-                    <label for="email" class="block text-[10px] font-black text-rose-950 uppercase tracking-widest mb-2 ml-1">Alamat Email</label>
-                    <div class="relative">
-                        <span class="absolute left-5 top-1/2 -translate-y-1/2 text-lg"></span>
-                        <input type="email" name="email" id="email" value="{{ old('email') }}"
-                               class="w-full pl-14 pr-6 py-4 bg-rose-50/50 border border-rose-100 rounded-2xl focus:ring-4 focus:ring-red-500/10 focus:border-red-500 outline-none transition-all font-semibold text-rose-950 @error('email') border-red-500 @enderror"
-                               placeholder="email@anda.com" required>
-                    </div>
-                    @error('email')
-                        <p class="text-red-500 text-[10px] font-bold mt-2 ml-1 uppercase">{{ $message }}</p>
-                    @enderror
-                </div>
-
-                {{-- Password Grid --}}
-                <div class="grid grid-cols-1 gap-5">
-                    <div>
-                        <label for="password" class="block text-[10px] font-black text-rose-950 uppercase tracking-widest mb-2 ml-1">Kata Sandi</label>
-                        <div class="relative">
-                            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-lg"></span>
-                            <input type="password" name="password" id="password"
-                                   class="w-full pl-14 pr-6 py-4 bg-rose-50/50 border border-rose-100 rounded-2xl focus:ring-4 focus:ring-red-500/10 focus:border-red-500 outline-none transition-all font-semibold text-rose-950 @error('password') border-red-500 @enderror"
-                                   placeholder="••••••••" required>
-                        </div>
-                        @error('password')
-                            <p class="text-red-500 text-[10px] font-bold mt-2 ml-1 uppercase">{{ $message }}</p>
-                        @enderror
-                    </div>
-
-                    <div>
-                        <label for="password_confirmation" class="block text-[10px] font-black text-rose-950 uppercase tracking-widest mb-2 ml-1">Ulangi Sandi</label>
-                        <div class="relative">
-                            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-lg"></span>
-                            <input type="password" name="password_confirmation" id="password_confirmation"
-                                   class="w-full pl-14 pr-6 py-4 bg-rose-50/50 border border-rose-100 rounded-2xl focus:ring-4 focus:ring-red-500/10 focus:border-red-500 outline-none transition-all font-semibold text-rose-950"
-                                   placeholder="••••••••" required>
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Submit Button --}}
-                <div class="pt-2">
-                    <button type="submit" class="w-full bg-rose-100 text-black font-black py-5 rounded-2xl hover:bg-rose-200 transition-all shadow-xl hover:-translate-y-1 active:scale-95 flex items-center justify-center gap-2">
-                    Daftar Sekarang <span class="text-xl">🎟️</span>
-                </button>
-                </div>
-            </form>
-        </div>
-
-        {{-- Footer Link --}}
-        <p class="mt-8 text-center text-sm font-bold text-rose-900/40 uppercase tracking-widest">
-            Sudah punya akun?
-            <a href="{{ route('login') }}" class="text-red-600 hover:text-rose-950 transition-colors underline decoration-2 underline-offset-4">Masuk Disini</a>
-        </p>
+        @error('name')
+            <p class="auth-error">{{ $message }}</p>
+        @enderror
     </div>
-</div>
+
+    <div class="auth-field">
+        <label for="email" class="auth-label">Alamat email</label>
+        <div class="auth-input-wrap">
+            <span class="auth-icon">✉</span>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                value="{{ old('email') }}"
+                class="auth-input auth-input--icon @error('email') auth-input--error @enderror"
+                placeholder="email@anda.com"
+                required
+            >
+        </div>
+        @error('email')
+            <p class="auth-error">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 items-start">
+        <div class="auth-field self-start">
+            <label for="password" class="auth-label">Kata sandi</label>
+            <div class="auth-input-wrap">
+                <span class="auth-icon auth-icon--svg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 11V8a5 5 0 10-10 0v3" />
+                        <rect x="5" y="11" width="14" height="10" rx="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15.5v2.5" />
+                    </svg>
+                </span>
+                <input
+                    type="password"
+                    name="password"
+                    id="password"
+                    class="auth-input auth-input--icon @error('password') auth-input--error @enderror"
+                    placeholder="••••••••"
+                    required
+                >
+            </div>
+            @error('password')
+                <p class="auth-error">{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="auth-field self-start">
+            <label for="password_confirmation" class="auth-label">Ulangi sandi</label>
+            <div class="auth-input-wrap">
+                <span class="auth-icon auth-icon--svg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 11V8a5 5 0 10-10 0v3" />
+                        <rect x="5" y="11" width="14" height="10" rx="2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15.5v2.5" />
+                    </svg>
+                </span>
+                <input
+                    type="password"
+                    name="password_confirmation"
+                    id="password_confirmation"
+                    class="auth-input auth-input--icon"
+                    placeholder="••••••••"
+                    required
+                >
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-help-row">
+        <span class="text-xs font-medium text-rose-900/40">Minimal 8 karakter</span>
+        <span class="text-xs font-medium text-rose-900/40">Satu akun untuk semua fitur</span>
+    </div>
+
+    <button type="submit" class="auth-button">
+        Daftar Sekarang
+    </button>
+</form>
+
+<p class="auth-footer">
+    Sudah punya akun?
+    <a href="{{ route('login') }}" class="auth-link">Masuk di sini</a>
+</p>
 @endsection
